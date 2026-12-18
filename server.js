@@ -46,7 +46,9 @@ const TIMEOUT_MS = parseInt(process.env.TIMEOUT_MS || "600000", 10);
 
 // ---------- App ----------
 const app = express();
-app.use(cors({ origin: "*", methods: ["GET", "POST", "OPTIONS"], allowedHeaders: ["*"] }));
+// Sem "allowedHeaders": o pacote cors devolve exatamente os cabeçalhos pedidos no preflight.
+// (O curinga "*" NÃO cobre o cabeçalho Authorization nos navegadores e causa "Failed to fetch".)
+app.use(cors({ origin: "*", methods: ["GET", "POST", "OPTIONS"], maxAge: 86400 }));
 app.use(express.json({ limit: "50mb" }));
 
 app.get("/", (_req, res) => {
